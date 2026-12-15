@@ -7,6 +7,11 @@
 		<_GitSearchDir>$(MSBuildProjectDirectory)</_GitSearchDir>
 	</PropertyGroup>
 
+	<!--Workaround for https://github.com/dotnet/roslyn/issues/51660-->
+	<PropertyGroup>
+		<EnforceCodeStyleInBuild Condition=" '$(EnforceCodeStyleInBuild)' == 'true' And '$(ProduceOnlyReferenceAssembly)' == 'true' ">false</EnforceCodeStyleInBuild>
+	</PropertyGroup>
+
 	<!--Detect if in git repo - if we're not, then we want to skip extracting git info in SetAssemblyVersion - this just makes it easier to use the SDK on partially set up projects-->
 	<!--If the search breaks for users for some reason, then they can just override FoundGit-->
 	<Target Name="DetectGitRepo" Condition=" '$(FoundGit)' == '' ">
